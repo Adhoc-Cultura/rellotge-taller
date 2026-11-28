@@ -1,0 +1,676 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1E2430">
+<meta name="description" content="Rellotge de fases per a les persones facilitadores dels tallers de cocreació del Brokerage event CLARIAH-CAT.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Rellotge">
+<title>Rellotge del taller · CLARIAH-CAT</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1E2430; --muted:#4A5260; --line:#C9C3B6; --soft:#E3DED3; --paper:#F6F3EC;
+  --blue:#24578A; --purple:#6B3E73; --green:#2E6B4F; --red:#B3261E; --amber:#8A5A00;
+  --c:var(--ink);
+  --head:'Space Grotesk', Arial, sans-serif;
+  --body:Inter, 'Helvetica Neue', Arial, sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:#fff;color:var(--ink);font-family:var(--body);-webkit-text-size-adjust:100%}
+body{min-height:100dvh;display:flex;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.wrap{width:100%;max-width:560px;margin:0 auto;padding:0 16px}
+
+/* Capçalera */
+.top{border-bottom:3px solid var(--ink);padding:12px 0 10px}
+.top .wrap{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.kicker{white-space:nowrap;font-family:var(--head);font-weight:500;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
+h1{margin:2px 0 0;font-family:var(--head);font-weight:700;font-size:22px;line-height:1.1}
+.tabs{display:flex;background:var(--paper);border-radius:12px;padding:3px;gap:3px}
+.tabs button{border:0;background:transparent;border-radius:9px;padding:8px 14px;font-weight:600;font-size:14px;color:var(--muted);min-height:40px}
+.tabs button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(30,36,48,.15)}
+
+main{flex:1;padding:14px 0 24px}
+[hidden]{display:none !important}
+
+/* Sessió */
+.sessio{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:space-between;font-size:13px;color:var(--muted);margin-bottom:10px}
+.sessio b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+
+/* Targeta del pas actual */
+.ara{border:3px solid var(--c);border-radius:16px;padding:14px 16px 16px;transition:border-color .3s}
+.ara-cap{display:flex;align-items:center;gap:10px}
+.fase-xip{background:var(--c);color:#fff;font-family:var(--head);font-weight:700;font-size:13px;padding:4px 10px;border-radius:8px}
+.estat{margin-left:auto;font-size:13px;font-weight:600;color:var(--muted)}
+.estat.corre{color:var(--green)}
+.estat.esgotat{color:var(--red)}
+.pas-nom{font-family:var(--head);font-weight:700;font-size:24px;line-height:1.15;margin:10px 0 2px}
+.nota{font-size:14px;line-height:1.4;color:var(--muted);min-height:20px}
+.digits{font-family:var(--head);font-weight:700;font-variant-numeric:tabular-nums;font-size:clamp(72px,24vw,132px);line-height:1;letter-spacing:-2px;text-align:center;margin:14px 0 10px}
+.digits.esgotat{color:var(--red)}
+.barra{height:10px;border-radius:5px;background:var(--soft);overflow:hidden}
+.barra i{display:block;height:100%;width:0;background:var(--c);border-radius:5px;transition:width .25s linear}
+.barra.esgotat i{background:var(--red)}
+.previst{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);margin-top:6px;font-variant-numeric:tabular-nums}
+
+/* Controls */
+.controls{display:grid;grid-template-columns:1fr 1.6fr 1fr;gap:10px;margin:14px 0 8px}
+.btn{border:2px solid var(--line);background:#fff;border-radius:14px;min-height:64px;font-weight:600;font-size:15px;display:flex;align-items:center;justify-content:center;gap:8px;padding:6px 10px}
+.btn:active{transform:scale(.98)}
+.btn:disabled{opacity:.4;cursor:default}
+.btn.primari{background:var(--c);border-color:var(--c);color:#fff;font-family:var(--head);font-size:20px}
+.btn.pols{animation:pols 1s ease-in-out infinite}
+@keyframes pols{0%,100%{box-shadow:0 0 0 0 rgba(179,38,30,.0)}50%{box-shadow:0 0 0 6px rgba(179,38,30,.35)}}
+.btn svg{width:22px;height:22px;flex:none}
+.fila-petita{display:flex;gap:10px}
+.fila-petita .btn{min-height:44px;flex:1;font-size:14px;border-width:1.5px}
+
+.avis-dispositiu{font-size:12.5px;color:var(--amber);background:#FBF3E2;border-radius:10px;padding:8px 12px;margin-top:10px;line-height:1.4}
+
+/* Llista de passos */
+h2{font-family:var(--head);font-weight:700;font-size:16px;margin:22px 0 8px;letter-spacing:.5px;text-transform:uppercase;color:var(--muted)}
+.llista{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.llista button{width:100%;display:grid;grid-template-columns:14px 1fr auto;align-items:center;gap:10px;text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px;min-height:48px}
+.llista .punt{width:12px;height:12px;border-radius:6px;background:var(--pc)}
+.llista .nom{font-size:14.5px;font-weight:600;line-height:1.25}
+.llista .fase{display:block;font-size:12px;font-weight:400;color:var(--muted)}
+.llista .t{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.llista .fet button{background:var(--paper);border-color:var(--paper)}
+.llista .fet .nom{color:var(--muted)}
+.llista .actual button{border:2.5px solid var(--pc)}
+.llista .actual .t{color:var(--ink);font-weight:600}
+.llista .passat .t{color:var(--red);font-weight:600}
+
+/* Configuració */
+.bloc-tria{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.bloc-tria button{border:2px solid var(--line);background:#fff;border-radius:12px;padding:10px;min-height:56px;text-align:left}
+.bloc-tria button[aria-pressed="true"]{border-color:var(--ink);background:var(--paper)}
+.bloc-tria b{display:block;font-family:var(--head);font-size:17px}
+.bloc-tria span{font-size:13px;color:var(--muted)}
+.resum{margin-top:10px;border-radius:12px;padding:10px 14px;font-size:14px;line-height:1.4;background:var(--paper)}
+.resum.ok{background:#E6F0EA;color:#1F4D38}
+.resum.massa{background:#F8E5E3;color:#8C1D17}
+.resum.falta{background:#FBF3E2;color:#6B4600}
+
+.opcio{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--soft)}
+.opcio:last-child{border-bottom:0}
+.opcio .txt{flex:1;font-size:14.5px;line-height:1.35}
+.opcio .txt small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+.interruptor{position:relative;width:52px;height:32px;flex:none}
+.interruptor input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;z-index:1}
+.interruptor span{position:absolute;inset:0;border-radius:16px;background:var(--line);transition:background .2s}
+.interruptor span::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:13px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:transform .2s}
+.interruptor input:checked + span{background:var(--green)}
+.interruptor input:checked + span::after{transform:translateX(20px)}
+.interruptor input:focus-visible + span{outline:3px solid var(--blue);outline-offset:2px}
+.interruptor input:disabled + span{opacity:.4}
+
+.grup-fase{border:1.5px solid var(--line);border-radius:14px;padding:4px 14px;margin-bottom:10px}
+.grup-fase h3{display:flex;align-items:center;gap:8px;margin:10px 0 4px;font-family:var(--head);font-size:16px}
+.grup-fase h3 i{width:12px;height:12px;border-radius:6px;background:var(--pc)}
+.grup-fase h3 small{margin-left:auto;font-family:var(--body);font-weight:600;font-size:13px;color:var(--muted)}
+.pas-cfg{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--soft)}
+.pas-cfg .txt{flex:1;font-size:14px;line-height:1.3}
+.pas-cfg.inactiu .txt{color:var(--muted);text-decoration:line-through}
+.minuts{display:flex;align-items:center;gap:4px}
+.minuts button{width:40px;height:40px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font-size:20px;font-weight:600;line-height:1}
+.minuts output{min-width:38px;text-align:center;font-weight:600;font-variant-numeric:tabular-nums}
+.accions{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+.accions .btn{min-height:48px;width:100%}
+.btn.perill{border-color:#E0B4B0;color:var(--red)}
+
+footer{padding:14px 0 18px;text-align:center;font-family:var(--head);font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
+
+/* Flaix i missatges */
+#flaix{position:fixed;inset:0;pointer-events:none;opacity:0;background:var(--red);z-index:50}
+#flaix.actiu{animation:flaix 1.6s ease-out 2}
+@keyframes flaix{0%{opacity:.75}100%{opacity:0}}
+.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-weight:600;font-size:15px;opacity:0;transition:opacity .25s,transform .25s;z-index:60;max-width:90vw;text-align:center}
+.toast.visible{opacity:1;transform:translateX(-50%) translateY(0)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div>
+      <div class="kicker">CLARIAH-CAT · Cocreació</div>
+      <h1>Rellotge del taller</h1>
+    </div>
+    <nav class="tabs" aria-label="Vistes">
+      <button type="button" data-vista="taller" aria-pressed="true">Taller</button>
+      <button type="button" data-vista="config" aria-pressed="false">Temps</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- VISTA TALLER -->
+  <section id="vista-taller" class="wrap" aria-label="Taller en curs">
+    <div class="sessio">
+      <span><span id="s-bloc">Bloc I</span> · Sessió <b id="s-temps">00:00</b> de <b id="s-objectiu">90:00</b></span>
+      <span>Final previst <b id="s-final">--:--</b></span>
+    </div>
+
+    <div class="ara" id="ara">
+      <div class="ara-cap">
+        <span class="fase-xip" id="a-fase">Obertura</span>
+        <span class="estat" id="a-estat">Preparat</span>
+      </div>
+      <div class="pas-nom" id="a-nom">Benvinguda i guió</div>
+      <div class="nota" id="a-nota"></div>
+      <div class="digits" id="a-digits" role="timer" aria-live="off">02:00</div>
+      <div class="barra" id="a-barra"><i id="a-progres"></i></div>
+      <div class="previst"><span id="a-pas">Pas 1 de 14</span><span id="a-durada">Previst 2'</span></div>
+    </div>
+
+    <div class="controls">
+      <button type="button" class="btn" id="b-anterior" aria-label="Pas anterior">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+        Enrere
+      </button>
+      <button type="button" class="btn primari" id="b-play">
+        <svg id="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+        <svg id="i-pausa" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+        <span id="t-play">Comença</span>
+      </button>
+      <button type="button" class="btn" id="b-seguent" aria-label="Pas següent">
+        Següent
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+      </button>
+    </div>
+    <div class="fila-petita">
+      <button type="button" class="btn" id="b-menys">− 1 minut</button>
+      <button type="button" class="btn" id="b-reinicia-pas">Reinicia el pas</button>
+      <button type="button" class="btn" id="b-mes">+ 1 minut</button>
+    </div>
+    <div class="avis-dispositiu" id="avis-vibra" hidden>Aquest mòbil no pot vibrar des del navegador (iPhone i iPad). L'avís arribarà amb so i amb un flaix de pantalla. Mantén el volum alt.</div>
+
+    <h2>Passos del taller</h2>
+    <ol class="llista" id="llista"></ol>
+  </section>
+
+  <!-- VISTA CONFIGURACIÓ -->
+  <section id="vista-config" class="wrap" aria-label="Configuració dels temps" hidden>
+    <h2 style="margin-top:4px">Bloc</h2>
+    <div class="bloc-tria">
+      <button type="button" data-bloc="I" aria-pressed="true"><b>Bloc I</b><span>Fons i relats · 90'</span></button>
+      <button type="button" data-bloc="II" aria-pressed="false"><b>Bloc II</b><span>Persones i comunitats · 85'</span></button>
+    </div>
+    <div class="resum" id="resum"></div>
+
+    <h2>Avisos</h2>
+    <div class="grup-fase" style="padding:2px 14px">
+      <div class="opcio">
+        <div class="txt">Vibració<small id="vibra-info">Vibra quan s'acaba el temps de cada pas.</small></div>
+        <label class="interruptor"><input type="checkbox" id="o-vibra"><span></span><b class="sr">Vibració</b></label>
+      </div>
+      <div class="opcio">
+        <div class="txt">So<small>Tres tocs quan s'acaba el temps.</small></div>
+        <label class="interruptor"><input type="checkbox" id="o-so"><span></span><b class="sr">So</b></label>
+      </div>
+      <div class="opcio">
+        <div class="txt">Avís 1 minut abans<small>Una vibració curta quan queda un minut.</small></div>
+        <label class="interruptor"><input type="checkbox" id="o-previ"><span></span><b class="sr">Avís 1 minut abans</b></label>
+      </div>
+      <div class="opcio">
+        <div class="txt">Passa sol al pas següent<small>Si està apagat, el rellotge compta el temps de més fins que toques Següent.</small></div>
+        <label class="interruptor"><input type="checkbox" id="o-auto"><span></span><b class="sr">Passa sol al pas següent</b></label>
+      </div>
+      <div class="opcio">
+        <div class="txt">Cocreació per apartats<small>Sis temps, un per apartat del canvas. Apagat: un sol temps de 40'.</small></div>
+        <label class="interruptor"><input type="checkbox" id="o-detall"><span></span><b class="sr">Cocreació per apartats</b></label>
+      </div>
+    </div>
+    <div class="accions"><button type="button" class="btn" id="b-prova">Prova l'avís</button></div>
+
+    <h2>Temps de cada pas</h2>
+    <p style="margin:0 0 10px;font-size:13.5px;color:var(--muted);line-height:1.45">Activa o desactiva cada pas i ajusta'n els minuts. Els passos desactivats no surten al taller.</p>
+    <div id="config-passos"></div>
+
+    <div class="accions">
+      <button type="button" class="btn" id="b-restaura">Restaura els temps inicials</button>
+      <button type="button" class="btn perill" id="b-reinicia-tot">Reinicia el taller</button>
+    </div>
+  </section>
+</main>
+
+<footer>Rellotge del taller · [CC] Adhoc Cultura</footer>
+
+<div id="flaix" aria-hidden="true"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+
+/* ---------- Dades del taller ---------- */
+const FASES = {
+  obertura:  { nom: "Obertura",  color: "#1E2430" },
+  cocreacio: { nom: "Cocreació", color: "#24578A" },
+  tancament: { nom: "Tancament", color: "#2E6B4F" }
+};
+const COLOR_B = "#6B3E73";
+
+const PASSOS = [
+  { id: "benv", fase: "obertura", nom: "Benvinguda i guió", min: 2, nota: "Lectura del guió del taller." },
+  { id: "pres", fase: "obertura", nom: "Ens presentem", min: 3, nota: "Nom i d'on vens, en una frase. Entre 2 i 6 minuts segons el grup." },
+  { id: "ind",  fase: "obertura", nom: "4-2-1 · Individual", min: 12, nota: "Cada persona omple la Fitxa de plantejament del repte." },
+  { id: "par",  fase: "obertura", nom: "4-2-1 · Per parelles", min: 6, nota: "Uns 3 minuts cadascú. Cada parella tria el repte que presentarà." },
+  { id: "grup", fase: "obertura", nom: "4-2-1 · Al grup", min: 3, nota: "Un repte per parella, uns 15 segons cadascun." },
+  { id: "vot",  fase: "obertura", nom: "Votació i grups", min: 4, nota: "Gomets, formació de grups i tria de la persona relatora i portaveu." },
+  { id: "c1", fase: "cocreacio", sub: "A", nom: "1 On estem?", min: 6, nota: "Canvas · A. Del problema a la proposta." },
+  { id: "c2", fase: "cocreacio", sub: "A", nom: "2 Què falta?", min: 6, nota: "Canvas · A. Del problema a la proposta." },
+  { id: "c3", fase: "cocreacio", sub: "A", nom: "3 Què proposes?", min: 8, nota: "Canvas · A. Del problema a la proposta." },
+  { id: "c4", fase: "cocreacio", sub: "B", nom: "4 Amb qui ho faries?", min: 7, nota: "Canvas · B. Fer-ho possible." },
+  { id: "c5", fase: "cocreacio", sub: "B", nom: "5 Com ho faries?", min: 8, nota: "Canvas · B. Fer-ho possible." },
+  { id: "c6", fase: "cocreacio", sub: "B", nom: "6 Possibles inconvenients", min: 5, nota: "Canvas · B. Fer-ho possible." },
+  { id: "coc", fase: "cocreacio", global: true, nom: "Cocreació al canvas", min: 40, nota: "Del repte al prototip, apartats 1 a 6 del canvas." },
+  { id: "op",  fase: "tancament", nom: "One Page Proposal", min: 20, nota: "La persona relatora l'escriu amb tot el grup. Al revers, l'equip." }
+];
+const OBJECTIU = { I: 90, II: 85 };
+const CLAU = "rellotge-taller-clariah-v1";
+
+/* ---------- Estat ---------- */
+function estatInicial() {
+  return {
+    bloc: "I",
+    durades: {},
+    actius: {},
+    opts: { vibra: true, so: true, previ: true, auto: false, detall: true },
+    cur: null,
+    running: false,
+    startedAt: 0,
+    fet: {},
+    avisat: {},
+    acabat: false
+  };
+}
+let S = carrega();
+
+function carrega() {
+  try {
+    const t = localStorage.getItem(CLAU);
+    if (t) {
+      const d = JSON.parse(t);
+      const base = estatInicial();
+      return Object.assign(base, d, { opts: Object.assign(base.opts, d.opts || {}) });
+    }
+  } catch (e) {}
+  return estatInicial();
+}
+function desa() {
+  try { localStorage.setItem(CLAU, JSON.stringify(S)); } catch (e) {}
+}
+
+/* ---------- Càlculs ---------- */
+const pas = id => PASSOS.find(p => p.id === id);
+const durMin = p => (S.durades[p.id] ?? p.min);
+const durMs = p => durMin(p) * 60000;
+const color = p => (p.sub === "B" ? COLOR_B : FASES[p.fase].color);
+function visible(p) {
+  if (S.actius[p.id] === false) return false;
+  if (p.global) return !S.opts.detall;
+  if (p.fase === "cocreacio") return S.opts.detall;
+  return true;
+}
+const llista = () => PASSOS.filter(visible);
+function actual() {
+  const l = llista();
+  let p = l.find(x => x.id === S.cur);
+  if (!p) { p = l[0] || null; S.cur = p ? p.id : null; }
+  return p;
+}
+function transcorregut(id) {
+  let t = S.fet[id] || 0;
+  if (S.running && S.cur === id) t += Date.now() - S.startedAt;
+  return t;
+}
+const restant = p => durMs(p) - transcorregut(p.id);
+function sessio() {
+  let t = 0;
+  for (const k in S.fet) t += S.fet[k];
+  if (S.running) t += Date.now() - S.startedAt;
+  return t;
+}
+function previstTotal() { return llista().reduce((a, p) => a + durMin(p), 0); }
+function finalPrevist() {
+  const l = llista(), p = actual();
+  if (!p) return null;
+  let ms = Math.max(restant(p), 0);
+  const i = l.indexOf(p);
+  for (let j = i + 1; j < l.length; j++) ms += Math.max(durMs(l[j]) - transcorregut(l[j].id), 0);
+  return new Date(Date.now() + ms);
+}
+
+function mmss(ms) {
+  const neg = ms < 0;
+  let s = Math.abs(ms) / 1000;
+  s = neg ? Math.floor(s) : Math.ceil(s);
+  const m = Math.floor(s / 60), r = s % 60;
+  return (neg ? "+" : "") + String(m).padStart(2, "0") + ":" + String(r).padStart(2, "0");
+}
+const hora = d => d ? d.toLocaleTimeString("ca-ES", { hour: "2-digit", minute: "2-digit" }) : "--:--";
+
+/* ---------- Accions del rellotge ---------- */
+function consolida() {
+  if (S.running && S.cur) {
+    const ara = Date.now();
+    S.fet[S.cur] = (S.fet[S.cur] || 0) + (ara - S.startedAt);
+    S.startedAt = ara;
+  }
+}
+function comenca() {
+  desbloquejaAudio();
+  if (!actual()) return;
+  if (S.acabat) { S.acabat = false; }
+  S.running = true;
+  S.startedAt = Date.now();
+  demanaPantalla();
+  desa(); pinta();
+}
+function pausa() {
+  consolida();
+  S.running = false;
+  alliberaPantalla();
+  desa(); pinta();
+}
+function anarA(id) {
+  if (id === S.cur) return;
+  consolida();
+  S.cur = id;
+  S.acabat = false;
+  if (S.running) S.startedAt = Date.now();
+  desa(); pinta();
+}
+function seguent() {
+  const l = llista(), p = actual();
+  const i = l.indexOf(p);
+  if (i < l.length - 1) { anarA(l[i + 1].id); }
+  else { consolida(); S.running = false; S.acabat = true; alliberaPantalla(); desa(); pinta(); missatge("Taller acabat. Bona feina!"); }
+}
+function anterior() {
+  const l = llista(), p = actual();
+  const i = l.indexOf(p);
+  if (i > 0) anarA(l[i - 1].id);
+}
+function reiniciaPas() {
+  const p = actual(); if (!p) return;
+  S.fet[p.id] = 0;
+  S.avisat[p.id] = {};
+  if (S.running) S.startedAt = Date.now();
+  S.acabat = false;
+  desa(); pinta();
+}
+function ajustaActual(delta) {
+  const p = actual(); if (!p) return;
+  canviaDurada(p, delta);
+  const a = S.avisat[p.id];
+  if (a && restant(p) > 0) { a.fi = false; if (restant(p) > 60000) a.previ = false; }
+  desa(); pinta();
+}
+function canviaDurada(p, delta) {
+  const v = Math.min(90, Math.max(1, durMin(p) + delta));
+  if (v === p.min) delete S.durades[p.id]; else S.durades[p.id] = v;
+}
+function reiniciaTot() {
+  const nou = estatInicial();
+  nou.bloc = S.bloc; nou.durades = S.durades; nou.actius = S.actius; nou.opts = S.opts;
+  alliberaPantalla();
+  S = nou; desa(); pinta(); pintaConfig();
+  missatge("Taller reiniciat");
+}
+
+/* ---------- Avisos ---------- */
+const potVibrar = typeof navigator.vibrate === "function";
+let ctx = null;
+function desbloquejaAudio() {
+  try {
+    if (navigator.audioSession) navigator.audioSession.type = "playback";
+    if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
+    if (ctx.state === "suspended") ctx.resume();
+  } catch (e) {}
+}
+function to(freq, inici, durada, volum) {
+  if (!ctx) return;
+  const o = ctx.createOscillator(), g = ctx.createGain();
+  o.type = "sine"; o.frequency.value = freq;
+  const t = ctx.currentTime + inici;
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(volum, t + 0.02);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + durada);
+  o.connect(g); g.connect(ctx.destination);
+  o.start(t); o.stop(t + durada + 0.05);
+}
+function vibra(patro) { if (S.opts.vibra && potVibrar) { try { navigator.vibrate(patro); } catch (e) {} } }
+function flaix() {
+  const f = document.getElementById("flaix");
+  f.classList.remove("actiu"); void f.offsetWidth; f.classList.add("actiu");
+}
+function avisFi(nomSeguent) {
+  vibra([600, 200, 600, 200, 1000]);
+  if (S.opts.so) { to(880, 0, 0.35, 0.5); to(880, 0.5, 0.35, 0.5); to(1175, 1.0, 0.7, 0.5); }
+  flaix();
+  missatge(nomSeguent ? "Temps! Ara toca: " + nomSeguent : "Temps esgotat");
+}
+function avisPrevi() {
+  vibra([200, 120, 200]);
+  if (S.opts.so) to(660, 0, 0.25, 0.25);
+  missatge("Queda 1 minut");
+}
+let toastT = null;
+function missatge(t) {
+  const el = document.getElementById("toast");
+  el.textContent = t; el.classList.add("visible");
+  clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove("visible"), 3500);
+}
+
+/* ---------- Pantalla encesa ---------- */
+let wake = null;
+async function demanaPantalla() {
+  try { if ("wakeLock" in navigator && !wake) { wake = await navigator.wakeLock.request("screen"); wake.addEventListener("release", () => { wake = null; }); } } catch (e) { wake = null; }
+}
+function alliberaPantalla() { try { if (wake) wake.release(); } catch (e) {} wake = null; }
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible") { if (S.running) demanaPantalla(); tic(); }
+});
+
+/* ---------- Rellotge ---------- */
+function tic() {
+  const p = actual();
+  if (S.running && p) {
+    const r = restant(p);
+    const a = S.avisat[p.id] || (S.avisat[p.id] = {});
+    if (S.opts.previ && !a.previ && durMin(p) >= 2 && r <= 60000 && r > 0) { a.previ = true; avisPrevi(); desa(); }
+    if (!a.fi && r <= 0) {
+      a.fi = true;
+      const l = llista(), i = l.indexOf(p), nx = l[i + 1];
+      avisFi(nx ? nx.nom : null);
+      if (S.opts.auto) { if (nx) anarA(nx.id); else seguent(); }
+      desa();
+    }
+  }
+  pintaRellotge();
+}
+
+/* ---------- Pintat ---------- */
+const $ = id => document.getElementById(id);
+function pintaRellotge() {
+  const p = actual();
+  $("s-temps").textContent = mmss(sessio()).replace("+", "");
+  $("s-objectiu").textContent = OBJECTIU[S.bloc] + ":00";
+  $("s-bloc").textContent = "Bloc " + S.bloc;
+  $("s-final").textContent = S.acabat ? "acabat" : hora(finalPrevist());
+  if (!p) return;
+  const r = restant(p), esgotat = r <= 0 && !S.acabat;
+  $("a-digits").textContent = S.acabat ? "00:00" : mmss(r);
+  $("a-digits").classList.toggle("esgotat", esgotat);
+  const pct = Math.min(100, Math.max(0, transcorregut(p.id) / durMs(p) * 100));
+  $("a-progres").style.width = (S.acabat ? 100 : pct) + "%";
+  $("a-barra").classList.toggle("esgotat", esgotat);
+  const e = $("a-estat");
+  e.className = "estat" + (esgotat ? " esgotat" : S.running ? " corre" : "");
+  e.textContent = S.acabat ? "Taller acabat" : esgotat ? "Temps esgotat" : S.running ? "En marxa" : (transcorregut(p.id) > 0 ? "En pausa" : "Preparat");
+  $("b-seguent").classList.toggle("pols", esgotat && S.running);
+  // temps a la llista
+  const li = document.querySelector('.llista li[data-id="' + p.id + '"] .t');
+  if (li) li.textContent = mmss(r);
+  const lii = document.querySelector('.llista li[data-id="' + p.id + '"]');
+  if (lii) lii.classList.toggle("passat", esgotat);
+}
+function pinta() {
+  const l = llista(), p = actual();
+  const ara = $("ara");
+  if (p) {
+    ara.style.setProperty("--c", color(p));
+    document.body.style.setProperty("--c", color(p));
+    $("a-fase").textContent = FASES[p.fase].nom + (p.sub ? " · " + p.sub : "");
+    $("a-nom").textContent = p.nom;
+    $("a-nota").textContent = p.nota || "";
+    $("a-pas").textContent = "Pas " + (l.indexOf(p) + 1) + " de " + l.length;
+    $("a-durada").textContent = "Previst " + durMin(p) + "'";
+  }
+  $("i-play").toggleAttribute("hidden", S.running); $("i-pausa").toggleAttribute("hidden", !S.running);
+  const enMarxa = p && transcorregut(p.id) > 0;
+  $("t-play").textContent = S.running ? "Pausa" : (S.acabat ? "Reprèn" : enMarxa ? "Continua" : "Comença");
+  $("b-play").setAttribute("aria-label", S.running ? "Posa en pausa" : "Posa en marxa");
+  $("b-anterior").disabled = !p || l.indexOf(p) === 0;
+  // llista
+  const ol = $("llista");
+  const i = l.indexOf(p);
+  ol.innerHTML = "";
+  l.forEach((x, j) => {
+    const item = document.createElement("li");
+    item.dataset.id = x.id;
+    item.style.setProperty("--pc", color(x));
+    if (j < i || (S.acabat && j === i)) item.className = "fet";
+    if (j === i && !S.acabat) item.className = "actual";
+    const b = document.createElement("button");
+    b.type = "button";
+    const t = transcorregut(x.id);
+    const temps = (j < i || S.acabat) ? (t > 0 ? mmss(t).replace("+", "") + " / " + durMin(x) + "'" : "saltat") : (j === i ? mmss(restant(x)) : durMin(x) + "'");
+    b.innerHTML = '<span class="punt"></span><span class="nom"></span><span class="t"></span>';
+    b.querySelector(".nom").textContent = x.nom;
+    const f = document.createElement("span"); f.className = "fase"; f.textContent = FASES[x.fase].nom + (x.sub ? " · " + x.sub : "");
+    b.querySelector(".nom").appendChild(f);
+    b.querySelector(".t").textContent = temps;
+    b.setAttribute("aria-label", x.nom + ", " + durMin(x) + " minuts" + (j === i ? ", pas actual" : ""));
+    b.addEventListener("click", () => { desbloquejaAudio(); anarA(x.id); });
+    item.appendChild(b);
+    ol.appendChild(item);
+  });
+  $("avis-vibra").hidden = potVibrar;
+  pintaRellotge();
+}
+
+function pintaConfig() {
+  document.querySelectorAll("[data-bloc]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.bloc === S.bloc)));
+  $("o-vibra").checked = S.opts.vibra && potVibrar;
+  $("o-vibra").disabled = !potVibrar;
+  $("vibra-info").textContent = potVibrar ? "Vibra quan s'acaba el temps de cada pas." : "Aquest navegador no permet la vibració (iPhone i iPad). L'avís arriba amb so i flaix.";
+  $("o-so").checked = S.opts.so;
+  $("o-previ").checked = S.opts.previ;
+  $("o-auto").checked = S.opts.auto;
+  $("o-detall").checked = S.opts.detall;
+  // resum
+  const tot = previstTotal(), obj = OBJECTIU[S.bloc], dif = tot - obj, r = $("resum");
+  r.className = "resum " + (dif === 0 ? "ok" : dif > 0 ? "massa" : "falta");
+  r.textContent = "Previst: " + tot + "' de " + obj + "'. " +
+    (dif === 0 ? "Quadra amb el temps del bloc." :
+     dif > 0 ? "Et passes " + dif + "'. Treu temps d'algun pas." :
+     "Et queden " + (-dif) + "' lliures.");
+  // passos
+  const cont = $("config-passos");
+  cont.innerHTML = "";
+  Object.keys(FASES).forEach(fk => {
+    const ps = PASSOS.filter(p => p.fase === fk && (fk !== "cocreacio" || (S.opts.detall ? !p.global : p.global)));
+    const g = document.createElement("div");
+    g.className = "grup-fase";
+    g.style.setProperty("--pc", FASES[fk].color);
+    const suma = ps.filter(p => S.actius[p.id] !== false).reduce((a, p) => a + durMin(p), 0);
+    g.innerHTML = '<h3><i></i><span></span><small></small></h3>';
+    g.querySelector("h3 span").textContent = FASES[fk].nom;
+    g.querySelector("h3 small").textContent = suma + "'";
+    ps.forEach(p => {
+      const actiu = S.actius[p.id] !== false;
+      const row = document.createElement("div");
+      row.className = "pas-cfg" + (actiu ? "" : " inactiu");
+      row.innerHTML =
+        '<label class="interruptor"><input type="checkbox"><span></span><b class="sr"></b></label>' +
+        '<div class="txt"></div>' +
+        '<div class="minuts"><button type="button" data-d="-1">−</button><output></output><button type="button" data-d="1">+</button></div>';
+      const cb = row.querySelector("input");
+      cb.checked = actiu;
+      row.querySelector(".sr").textContent = "Activa " + p.nom;
+      row.querySelector(".txt").textContent = p.nom;
+      row.querySelector("output").textContent = durMin(p) + "'";
+      row.querySelectorAll(".minuts button").forEach(b => {
+        b.setAttribute("aria-label", (b.dataset.d === "1" ? "Afegeix" : "Treu") + " un minut a " + p.nom);
+        b.addEventListener("click", () => { canviaDurada(p, +b.dataset.d); desa(); pinta(); pintaConfig(); });
+      });
+      cb.addEventListener("change", () => {
+        if (cb.checked) delete S.actius[p.id]; else S.actius[p.id] = false;
+        if (llista().length === 0) { delete S.actius[p.id]; missatge("Cal com a mínim un pas actiu"); }
+        desa(); pinta(); pintaConfig();
+      });
+      g.appendChild(row);
+    });
+    cont.appendChild(g);
+  });
+}
+
+/* ---------- Esdeveniments ---------- */
+$("b-play").addEventListener("click", () => { S.running ? pausa() : comenca(); });
+$("b-seguent").addEventListener("click", () => { desbloquejaAudio(); seguent(); });
+$("b-anterior").addEventListener("click", () => { desbloquejaAudio(); anterior(); });
+$("b-reinicia-pas").addEventListener("click", reiniciaPas);
+$("b-mes").addEventListener("click", () => ajustaActual(1));
+$("b-menys").addEventListener("click", () => ajustaActual(-1));
+document.querySelectorAll("[data-vista]").forEach(b => b.addEventListener("click", () => {
+  const v = b.dataset.vista;
+  document.querySelectorAll("[data-vista]").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+  $("vista-taller").hidden = v !== "taller";
+  $("vista-config").hidden = v !== "config";
+  if (v === "config") pintaConfig(); else pinta();
+  window.scrollTo(0, 0);
+}));
+document.querySelectorAll("[data-bloc]").forEach(b => b.addEventListener("click", () => { S.bloc = b.dataset.bloc; desa(); pintaConfig(); pinta(); }));
+[["o-vibra", "vibra"], ["o-so", "so"], ["o-previ", "previ"], ["o-auto", "auto"], ["o-detall", "detall"]].forEach(([id, k]) => {
+  $(id).addEventListener("change", e => {
+    S.opts[k] = e.target.checked;
+    if (k === "detall") { consolida(); S.cur = null; }
+    if (k === "so" && e.target.checked) desbloquejaAudio();
+    desa(); pintaConfig(); pinta();
+  });
+});
+$("b-prova").addEventListener("click", () => { desbloquejaAudio(); setTimeout(() => avisFi(null), 80); });
+function confirmaDos(btn, text, accio) {
+  let armat = false, t = null;
+  const original = btn.textContent;
+  btn.addEventListener("click", () => {
+    if (!armat) { armat = true; btn.textContent = text; t = setTimeout(() => { armat = false; btn.textContent = original; }, 3500); return; }
+    clearTimeout(t); armat = false; btn.textContent = original; accio();
+  });
+}
+confirmaDos($("b-restaura"), "Toca de nou per restaurar", () => { S.durades = {}; S.actius = {}; desa(); pinta(); pintaConfig(); missatge("Temps restaurats"); });
+confirmaDos($("b-reinicia-tot"), "Toca de nou per reiniciar", reiniciaTot);
+document.addEventListener("pointerdown", desbloquejaAudio, { once: true });
+
+/* ---------- Inici ---------- */
+pinta();
+setInterval(tic, 250);
+if (S.running) demanaPantalla();
+if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+  navigator.serviceWorker.register("sw.js").catch(() => {});
+}
+</script>
+</body>
+</html>
