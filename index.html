@@ -48,6 +48,11 @@ main{flex:1;padding:14px 0 24px}
 /* Targeta del pas actual */
 .ara{border:3px solid var(--c);border-radius:16px;padding:14px 16px 16px;transition:border-color .3s}
 .ara-cap{display:flex;align-items:center;gap:10px}
+.mat{font-size:12.5px;font-weight:700;color:var(--c);border:1.5px solid var(--c);padding:3px 9px;border-radius:8px;background:#fff}
+.seguent-pas{font-size:13px;color:var(--muted);margin-top:2px}
+.seguent-pas b{color:var(--ink)}
+.pregunta{margin:14px 0 0;padding:12px 14px;background:#F6F3EC;border-radius:12px;font-size:14.5px;line-height:1.45;display:flex;flex-direction:column;gap:2px}
+.pregunta b{font-family:var(--head);font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#24578A}
 .fase-xip{background:var(--c);color:#fff;font-family:var(--head);font-weight:700;font-size:13px;padding:4px 10px;border-radius:8px}
 .estat{margin-left:auto;font-size:13px;font-weight:600;color:var(--muted)}
 .estat.corre{color:var(--green)}
@@ -164,13 +169,15 @@ footer{padding:14px 0 18px;text-align:center;font-family:var(--head);font-size:1
     <div class="ara" id="ara">
       <div class="ara-cap">
         <span class="fase-xip" id="a-fase">Obertura</span>
+        <span class="mat" id="a-mat" hidden></span>
         <span class="estat" id="a-estat">Preparat</span>
       </div>
-      <div class="pas-nom" id="a-nom">Benvinguda i guió</div>
+      <div class="pas-nom" id="a-nom">Ens presentem</div>
       <div class="nota" id="a-nota"></div>
-      <div class="digits" id="a-digits" role="timer" aria-live="off">02:00</div>
+      <div class="digits" id="a-digits" role="timer" aria-live="off">06:00</div>
       <div class="barra" id="a-barra"><i id="a-progres"></i></div>
-      <div class="previst"><span id="a-pas">Pas 1 de 14</span><span id="a-durada">Previst 2'</span></div>
+      <div class="seguent-pas" id="a-seg"></div>
+      <div class="previst"><span id="a-pas">Pas 1 de 11</span><span id="a-durada">Previst 6'</span></div>
     </div>
 
     <div class="controls">
@@ -193,6 +200,7 @@ footer{padding:14px 0 18px;text-align:center;font-family:var(--head);font-size:1
       <button type="button" class="btn" id="b-reinicia-pas">Reinicia el pas</button>
       <button type="button" class="btn" id="b-mes">+ 1 minut</button>
     </div>
+    <div class="pregunta"><b>Pregunta de fons</b><span id="a-pregunta"></span></div>
     <div class="avis-dispositiu" id="avis-vibra" hidden>Aquest mòbil no pot vibrar des del navegador (iPhone i iPad). L'avís arribarà amb so i amb un flaix de pantalla. Mantén el volum alt.</div>
 
     <h2>Passos del taller</h2>
@@ -227,7 +235,7 @@ footer{padding:14px 0 18px;text-align:center;font-family:var(--head);font-size:1
         <label class="interruptor"><input type="checkbox" id="o-auto"><span></span><b class="sr">Passa sol al pas següent</b></label>
       </div>
       <div class="opcio">
-        <div class="txt">Cocreació per apartats<small>Sis temps, un per apartat del canvas. Apagat: un sol temps de 40'.</small></div>
+        <div class="txt">Cocreació per apartats<small>Sis temps, un per apartat del canvas. Apagat: un sol temps (55' al Bloc I, 50' al Bloc II).</small></div>
         <label class="interruptor"><input type="checkbox" id="o-detall"><span></span><b class="sr">Cocreació per apartats</b></label>
       </div>
     </div>
@@ -260,24 +268,24 @@ const FASES = {
 };
 const COLOR_B = "#6B3E73";
 
+const PREGUNTA = "Què podem aportar que beneficia o afavoreix el tema que ens reuneix?";
+// min: minuts per defecte. Si és {I, II}, el Bloc I i el Bloc II tenen temps diferents.
 const PASSOS = [
-  { id: "benv", fase: "obertura", nom: "Benvinguda i guió", min: 2, nota: "Lectura del guió del taller." },
-  { id: "pres", fase: "obertura", nom: "Ens presentem", min: 3, nota: "Nom i d'on vens, en una frase. Entre 2 i 6 minuts segons el grup." },
-  { id: "ind",  fase: "obertura", nom: "4-2-1 · Individual", min: 12, nota: "Cada persona omple la Fitxa de plantejament del repte." },
-  { id: "par",  fase: "obertura", nom: "4-2-1 · Per parelles", min: 6, nota: "Uns 3 minuts cadascú. Cada parella tria el repte que presentarà." },
-  { id: "grup", fase: "obertura", nom: "4-2-1 · Al grup", min: 3, nota: "Un repte per parella, uns 15 segons cadascun." },
-  { id: "vot",  fase: "obertura", nom: "Votació i grups", min: 4, nota: "Gomets, formació de grups i tria de la persona relatora i portaveu." },
-  { id: "c1", fase: "cocreacio", sub: "A", nom: "1 On estem?", min: 6, nota: "Canvas · A. Del problema a la proposta." },
-  { id: "c2", fase: "cocreacio", sub: "A", nom: "2 Què falta?", min: 6, nota: "Canvas · A. Del problema a la proposta." },
-  { id: "c3", fase: "cocreacio", sub: "A", nom: "3 Què proposes?", min: 8, nota: "Canvas · A. Del problema a la proposta." },
-  { id: "c4", fase: "cocreacio", sub: "B", nom: "4 Amb qui ho faries?", min: 7, nota: "Canvas · B. Fer-ho possible." },
-  { id: "c5", fase: "cocreacio", sub: "B", nom: "5 Com ho faries?", min: 8, nota: "Canvas · B. Fer-ho possible." },
-  { id: "c6", fase: "cocreacio", sub: "B", nom: "6 Possibles inconvenients", min: 5, nota: "Canvas · B. Fer-ho possible." },
-  { id: "coc", fase: "cocreacio", global: true, nom: "Cocreació al canvas", min: 40, nota: "Del repte al prototip, apartats 1 a 6 del canvas." },
-  { id: "op",  fase: "tancament", nom: "One Page Proposal", min: 20, nota: "La persona relatora l'escriu amb tot el grup. Al revers, l'equip." }
+  { id: "pres", fase: "obertura", nom: "Ens presentem", min: 6, mat: "", nota: "Nom i d'on vens, en una frase." },
+  { id: "ind",  fase: "obertura", nom: "Treball individual", min: 8, mat: "Fitxa", nota: "Cada persona omple la Fitxa de proposta de repte." },
+  { id: "grup", fase: "obertura", nom: "Compartim amb el grup", min: 6, mat: "Fitxa", nota: "Cada persona presenta el seu repte: la pregunta «Com podríem…?» i per què importa. Amb 18 persones, uns 20 segons cadascuna." },
+  { id: "vot",  fase: "obertura", nom: "Votació dels reptes", min: 5, mat: "Gomets", nota: "Més de 10 persones: 2 grups amb els 2 reptes més votats. 10 o menys: 1 grup. Cada grup tria la persona relatora i portaveu." },
+  { id: "c1", fase: "cocreacio", sub: "A", nom: "1 On estem?", min: { I: 7, II: 6 }, mat: "Canvas", nota: "Què aportem al tema del taller." },
+  { id: "c2", fase: "cocreacio", sub: "A", nom: "2 Què falta?", min: { I: 7, II: 6 }, mat: "Canvas", nota: "Què necessita el tema per avançar." },
+  { id: "c3", fase: "cocreacio", sub: "A", nom: "3 Què proposes?", min: { I: 11, II: 10 }, mat: "Canvas", nota: "El prototip: què és, per a qui i quin impacte té." },
+  { id: "c4", fase: "cocreacio", sub: "B", nom: "4 Amb qui ho faries?", min: { I: 10, II: 9 }, mat: "Canvas", nota: "Recerca, tecnologia, sector cultural o empresa, ciutadania." },
+  { id: "c5", fase: "cocreacio", sub: "B", nom: "5 Com ho faries?", min: { I: 12, II: 12 }, mat: "Canvas", nota: "Preparar, provar, avaluar i créixer." },
+  { id: "c6", fase: "cocreacio", sub: "B", nom: "6 Possibles inconvenients", min: { I: 8, II: 7 }, mat: "Canvas", nota: "Què ens pot frenar i com ho resolem." },
+  { id: "coc", fase: "cocreacio", global: true, nom: "Cocreació al canvas", min: { I: 55, II: 50 }, mat: "Canvas", nota: "Del repte al prototip, apartats 1 a 6 del canvas." },
+  { id: "op",  fase: "tancament", nom: "One Page Proposal", min: 10, mat: "One Page", nota: "Resum del canvas que explica la idea de projecte. La persona relatora l'escriu amb el grup. Al revers, l'equip (fins a 15 persones)." }
 ];
 const OBJECTIU = { I: 90, II: 85 };
-const CLAU = "rellotge-taller-clariah-v1";
+const CLAU = "rellotge-taller-clariah-v2";
 
 /* ---------- Estat ---------- */
 function estatInicial() {
@@ -313,7 +321,9 @@ function desa() {
 
 /* ---------- Càlculs ---------- */
 const pas = id => PASSOS.find(p => p.id === id);
-const durMin = p => (S.durades[p.id] ?? p.min);
+const baseMin = p => (typeof p.min === "object" ? p.min[S.bloc] : p.min);
+const durBloc = () => (S.durades[S.bloc] || (S.durades[S.bloc] = {}));
+const durMin = p => (durBloc()[p.id] ?? baseMin(p));
 const durMs = p => durMin(p) * 60000;
 const color = p => (p.sub === "B" ? COLOR_B : FASES[p.fase].color);
 function visible(p) {
@@ -419,7 +429,7 @@ function ajustaActual(delta) {
 }
 function canviaDurada(p, delta) {
   const v = Math.min(90, Math.max(1, durMin(p) + delta));
-  if (v === p.min) delete S.durades[p.id]; else S.durades[p.id] = v;
+  if (v === baseMin(p)) delete durBloc()[p.id]; else durBloc()[p.id] = v;
 }
 function reiniciaTot() {
   const nou = estatInicial();
@@ -535,8 +545,12 @@ function pinta() {
     $("a-fase").textContent = FASES[p.fase].nom + (p.sub ? " · " + p.sub : "");
     $("a-nom").textContent = p.nom;
     $("a-nota").textContent = p.nota || "";
+    $("a-mat").textContent = p.mat || ""; $("a-mat").hidden = !p.mat;
     $("a-pas").textContent = "Pas " + (l.indexOf(p) + 1) + " de " + l.length;
     $("a-durada").textContent = "Previst " + durMin(p) + "'";
+    const nx = l[l.indexOf(p) + 1];
+    $("a-seg").innerHTML = nx ? 'Després: <b></b> · ' + durMin(nx) + "'" : "Últim pas del taller";
+    if (nx) $("a-seg").querySelector("b").textContent = nx.nom;
   }
   $("i-play").toggleAttribute("hidden", S.running); $("i-pausa").toggleAttribute("hidden", !S.running);
   const enMarxa = p && transcorregut(p.id) > 0;
@@ -568,6 +582,7 @@ function pinta() {
     ol.appendChild(item);
   });
   $("avis-vibra").hidden = potVibrar;
+  $("a-pregunta").textContent = PREGUNTA;
   pintaRellotge();
 }
 

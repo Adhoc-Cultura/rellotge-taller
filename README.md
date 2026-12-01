@@ -4,13 +4,15 @@ Eina per a les persones facilitadores dels tallers de cocreació del Brokerage e
 
 ## Què fa
 
-- Segueix els passos del taller: Obertura (30'), Cocreació (40') i Tancament (20').
+- Segueix els passos del taller: Obertura (25'), Cocreació (55') i Tancament (10').
+- Mostra a cada pas què cal fer, el material que es fa servir (Fitxa, Gomets, Canvas, One Page) i quin és el pas següent.
+- Mostra la pregunta de fons: «Què podem aportar que beneficia o afavoreix el tema que ens reuneix?».
 - Comença, posa en pausa i continua el temps. Passa al pas següent o torna enrere.
 - Avisa quan s'acaba el temps de cada pas amb **vibració**, **so** i un **flaix de pantalla**.
 - Avisa també quan queda **1 minut** (opcional).
 - Quan s'acaba un pas, el rellotge compta el temps de més en vermell fins que toques Següent. També pot passar sol al pas següent.
 - Permet activar i desactivar cada pas i ajustar-ne els minuts.
-- Té dos blocs: **Bloc I** (90') i **Bloc II** (85'). Indica si els temps previstos quadren amb la durada del bloc.
+- Té dos blocs: **Bloc I** (90') i **Bloc II** (85'), cadascun amb els seus temps. Indica si els temps previstos quadren amb la durada del bloc.
 - Mostra el temps de sessió i l'hora prevista de final.
 - Manté la pantalla encesa mentre el rellotge corre.
 - Desa l'estat al mòbil: si es tanca o es recarrega la pàgina, el rellotge continua on era.
@@ -18,23 +20,22 @@ Eina per a les persones facilitadores dels tallers de cocreació del Brokerage e
 
 ## Passos per defecte
 
-| Fase | Pas | Minuts |
-| --- | --- | --- |
-| Obertura | Benvinguda i guió | 2 |
-| Obertura | Ens presentem | 3 |
-| Obertura | 4-2-1 · Individual | 12 |
-| Obertura | 4-2-1 · Per parelles | 6 |
-| Obertura | 4-2-1 · Al grup | 3 |
-| Obertura | Votació i grups | 4 |
-| Cocreació A | 1 On estem? | 6 |
-| Cocreació A | 2 Què falta? | 6 |
-| Cocreació A | 3 Què proposes? | 8 |
-| Cocreació B | 4 Amb qui ho faries? | 7 |
-| Cocreació B | 5 Com ho faries? | 8 |
-| Cocreació B | 6 Possibles inconvenients | 5 |
-| Tancament | One Page Proposal | 20 |
+| Fase | Pas | Bloc I | Bloc II |
+| --- | --- | --- | --- |
+| Obertura | Ens presentem | 6 | 6 |
+| Obertura | Treball individual (Fitxa de proposta de repte) | 8 | 8 |
+| Obertura | Compartim amb el grup | 6 | 6 |
+| Obertura | Votació dels reptes | 5 | 5 |
+| Cocreació A | 1 On estem? | 7 | 6 |
+| Cocreació A | 2 Què falta? | 7 | 6 |
+| Cocreació A | 3 Què proposes? | 11 | 10 |
+| Cocreació B | 4 Amb qui ho faries? | 10 | 9 |
+| Cocreació B | 5 Com ho faries? | 12 | 12 |
+| Cocreació B | 6 Possibles inconvenients | 8 | 7 |
+| Tancament | One Page Proposal | 10 | 10 |
+| **Total** | | **90** | **85** |
 
-A la pestanya **Temps** es pot posar la cocreació en un sol temps de 40'.
+Al Bloc II, els 5 minuts de menys surten de la cocreació (50' en lloc de 55'). A la pestanya **Temps** es pot posar la cocreació en un sol temps.
 
 ## Publicar-la a GitHub Pages
 
@@ -54,7 +55,7 @@ Obre-la un cop amb connexió abans del taller. Després funciona encara que la w
 ## Abans de començar el taller
 
 1. A **Temps**, tria el bloc (I o II).
-2. Revisa els minuts de cada pas. Al Bloc II tens 85 minuts: treu 5 minuts on et convingui.
+2. Revisa els minuts de cada pas. Els dos blocs ja quadren amb 90' i 85'.
 3. Toca **Prova l'avís** per comprovar que el mòbil vibra i sona.
 4. Puja el volum i desactiva el mode silenci o «No molestar».
 5. Torna a **Taller** i toca **Comença**.

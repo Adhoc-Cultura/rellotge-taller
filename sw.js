@@ -1,6 +1,6 @@
 // Service worker: guarda l'app perquè funcioni sense connexió.
 // Canvia VERSIO cada cop que publiquis canvis importants.
-const VERSIO = "rellotge-taller-v1";
+const VERSIO = "rellotge-taller-v2";
 const FITXERS = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", e => {
